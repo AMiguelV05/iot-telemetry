@@ -6,11 +6,11 @@ public class LightSensor extends Sensor {
     private static final double MIN_LIGHT = 0;
     private static final double MAX_LIGHT = 10000;
     private static final double BASE_LIGHT = 300;
-    private static final double VARIATION = 8;
+    private static final double VARIATION = 100;
     private final Random random = new Random();
 
     public LightSensor(String id, String location) {
-        super(id, location, Unit.PERCENT, MIN_LIGHT, MAX_LIGHT);
+        super(id, location, Unit.LUX, MIN_LIGHT, MAX_LIGHT);
     }
 
     @Override

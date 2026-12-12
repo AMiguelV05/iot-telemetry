@@ -6,7 +6,7 @@ public class HumiditySensor extends Sensor {
     private static final double MIN_HUMIDITY = 0;
     private static final double MAX_HUMIDITY = 100;
     private static final double BASE_HUMIDITY = 55;
-    private static final double VARIATION = 8;
+    private static final double VARIATION = 15;
     private final Random random = new Random();
 
     public HumiditySensor(String id, String location) {
