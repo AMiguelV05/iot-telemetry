@@ -36,7 +36,7 @@ public abstract class Sensor {
     public final Reading read() {
         double value = measure();
         if (!Double.isFinite(value) || value < minRange || value > maxRange)
-            throw new IllegalStateException("Sensor [" + id + "] measured " + value + "expected a value between " + minRange + " and " + maxRange);
+            throw new IllegalStateException(String.format("Sensor [%s] measured %s, expected a value between %s and %s", id, value, minRange, maxRange));
 
         return new Reading(id, value, unit, System.currentTimeMillis());
     }
