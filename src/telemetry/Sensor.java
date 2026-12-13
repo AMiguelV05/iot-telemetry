@@ -29,6 +29,10 @@ public abstract class Sensor {
         return id;
     }
 
+    public Unit getUnit() {
+        return unit;
+    }
+
     public String getLocation() {
         return location;
     }
