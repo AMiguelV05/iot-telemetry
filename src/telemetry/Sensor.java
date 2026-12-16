@@ -1,5 +1,7 @@
 package telemetry;
 
+import java.util.Objects;
+
 public abstract class Sensor {
     private final String id;
     private final String location;
@@ -43,5 +45,14 @@ public abstract class Sensor {
             throw new IllegalStateException(String.format("Sensor [%s] measured %s, expected a value between %s and %s", id, value, minRange, maxRange));
 
         return new Reading(id, value, unit, System.currentTimeMillis());
+    }
+
+    protected void validateReadingUnit(Reading reading) {
+        Objects.requireNonNull(reading, String.format("reading on sensor [%s] cannot be null", this.getId()));
+
+        if (reading.unit() != this.getUnit()) {
+            throw new IllegalArgumentException(String.format("Sensor [%s] received a reading from sensor [%s] " + "with value [%s] and unit [%s], expected unit [%s]",
+                    this.getId(), reading.sensorId(), reading.value(), reading.unit(), this.getUnit()));
+        }
     }
 }

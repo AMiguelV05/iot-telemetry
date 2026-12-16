@@ -1,6 +1,5 @@
 package telemetry;
 
-import java.util.Objects;
 import java.util.Random;
 
 public class HumiditySensor extends Sensor implements Alertable {
@@ -22,10 +21,7 @@ public class HumiditySensor extends Sensor implements Alertable {
 
     @Override
     public boolean isAlert(Reading reading) {
-        Objects.requireNonNull(reading, String.format("reading on sensor [%s] cannot be null", this.getId()));
-        if (reading.unit() != this.getUnit())
-            throw new IllegalArgumentException(String.format("Humidity sensor [%s] received a reading from sensor [%s] " +
-                    "with value [%s] and unit [%s], expected unit [%s]", this.getId(), reading.sensorId(), reading.value(), reading.unit(), this.getUnit()));
+        validateReadingUnit(reading);
         return reading.value() > MAX_ALERT_THRESHOLD;
     }
 }
