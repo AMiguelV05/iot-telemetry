@@ -10,6 +10,8 @@ package telemetry;
 public interface Alertable {
 
     /**
+     * Returns whether the given reading triggers an alert.
+     *
      * <p>A reading triggers an alert only when its value strictly
      * exceeds the alert threshold. A value equal to the threshold
      * does not trigger an alert.</p>
