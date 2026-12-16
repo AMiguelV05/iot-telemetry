@@ -51,9 +51,10 @@ public abstract class Sensor {
         Objects.requireNonNull(reading, String.format("reading on sensor [%s] cannot be null", this.getId()));
 
         if (reading.unit() != this.getUnit()) {
-            throw new IllegalArgumentException(String.format("Sensor [%s] received a reading from sensor [%s] "
+            throw new IllegalArgumentException(String.format("[%s] [%s] received a reading from sensor [%s] "
                             + "with value [%s] and unit [%s], expected unit [%s]",
-                    this.getId(), reading.sensorId(), reading.value(), reading.unit(), this.getUnit()));
+                    this.getClass().getSimpleName(), this.getId(), reading.sensorId(),
+                    reading.value(), reading.unit(), this.getUnit()));
         }
     }
 }
