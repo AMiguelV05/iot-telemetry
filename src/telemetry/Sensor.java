@@ -10,10 +10,12 @@ public abstract class Sensor {
     private final double maxRange;
 
     protected Sensor(String id, String location, Unit unit, double minRange, double maxRange) {
-        if (id == null || id.isBlank()) throw new IllegalArgumentException("id cannot be null or blank");
-        if (location == null || location.isBlank())
-            throw new IllegalArgumentException("location cannot be null or blank");
-        if (unit == null) throw new IllegalArgumentException("unit cannot be null");
+        Objects.requireNonNull(id, "id cannot be null");
+        if (id.isBlank()) throw new IllegalArgumentException("id cannot be blank");
+        Objects.requireNonNull(location, "location cannot be null");
+        if (location.isBlank())
+            throw new IllegalArgumentException("location cannot be blank");
+        Objects.requireNonNull(unit, "unit cannot be null");
         if (!Double.isFinite(minRange) || !Double.isFinite(maxRange))
             throw new IllegalArgumentException("Range limits must be finite numbers");
         if (minRange >= maxRange) throw new IllegalArgumentException("minRange must be less than maxRange");
