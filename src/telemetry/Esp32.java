@@ -9,11 +9,10 @@ public class Esp32 {
     private final Sensor[] sensors;
 
     public Esp32(String mac, Sensor[] sensors) {
-        Sensor[] sensorsCopy = Objects.requireNonNull(sensors, "Sensors array cannot null").clone();
+        Sensor[] sensorsCopy = Objects.requireNonNull(sensors, "Sensors array cannot be null").clone();
         if (sensorsCopy.length == 0) throw new IllegalArgumentException("Sensors array cannot be empty");
 
         Objects.requireNonNull(mac, "mac cannot be null");
-        if (mac.isBlank()) throw new IllegalArgumentException("mac cannot be blank");
         if (!mac.matches("([A-F0-9]{2}:){5}[A-F0-9]{2}")) throw new IllegalArgumentException(
                 String.format("Invalid MAC format, MAC received: %s. Expected format: XX:XX:XX:XX:XX:XX", mac));
 
