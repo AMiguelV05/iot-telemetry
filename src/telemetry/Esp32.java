@@ -4,9 +4,26 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * Represents an ESP32 board identified by a MAC address and equipped with multiple sensors.
+ */
+
 public class Esp32 {
     private final String mac;
     private final Sensor[] sensors;
+
+
+    /**
+     * Creates an ESP32 board with the specified MAC address and sensors.
+     * The MAC address must follow the format XX:XX:XX:XX:XX:XX using uppercase hexadecimal characters.
+     * A defensive copy of the sensors array is stored to prevent external modifications to the array.
+     *
+     * @param mac the board's MAC address (case-insensitive) in hexadecimal format
+     * @param sensors the sensors connected to the board; their IDs must be unique
+     * @throws NullPointerException if the MAC address, sensors array, or any sensor element is null
+     * @throws IllegalArgumentException if the sensors array is empty, the MAC address is blank or
+     *                                  incorrectly formatted, or two or more sensors have the same ID
+     */
 
     public Esp32(String mac, Sensor[] sensors) {
         Sensor[] sensorsCopy = Objects.requireNonNull(sensors, "Sensors array cannot be null").clone();
@@ -32,6 +49,13 @@ public class Esp32 {
         this.sensors = sensorsCopy;
     }
 
+    /**
+     * Returns a copy of the array containing the board's sensors.
+     * The copy is shallow: the array is duplicated, but its elements reference the original Sensor objects.
+     *
+     * @return a shallow copy of the sensors array
+     */
+
     public Sensor[] getSensors() {
         return sensors.clone();
     }
@@ -39,6 +63,16 @@ public class Esp32 {
     public String getMacAddress() {
         return mac;
     }
+
+    /**
+     * Reads data from all sensors connected to the board.
+     * The resulting readings follow the same order as the sensors in the internal array.
+     * If a sensor fails and throws an IllegalStateException, the exception is propagated
+     * and no partial results are returned.
+     *
+     * @return an array containing the readings from all sensors, in sensor order
+     * @throws IllegalStateException if any sensor fails while obtaining its reading
+     */
 
     public Reading[] readAll() {
         Reading[] readings = new Reading[sensors.length];
