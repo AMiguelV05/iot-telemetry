@@ -13,7 +13,7 @@ public class Esp32 {
         if (sensorsCopy.length == 0) throw new IllegalArgumentException("Sensors array cannot be empty");
 
         Objects.requireNonNull(mac, "mac cannot be null");
-        if (!mac.matches("([A-F0-9]{2}:){5}[A-F0-9]{2}")) throw new IllegalArgumentException(
+        if (!mac.matches("([A-Fa-f0-9]{2}:){5}[A-Fa-f0-9]{2}")) throw new IllegalArgumentException(
                 String.format("Invalid MAC format, MAC received: %s. Expected format: XX:XX:XX:XX:XX:XX", mac));
 
         Set<String> ids = new HashSet<>();
@@ -28,7 +28,7 @@ public class Esp32 {
             );
         }
 
-        this.mac = mac;
+        this.mac = mac.toUpperCase();
         this.sensors = sensorsCopy;
     }
 
