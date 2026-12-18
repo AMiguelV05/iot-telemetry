@@ -7,7 +7,6 @@ import java.util.Set;
 /**
  * Represents an ESP32 board identified by a MAC address and equipped with multiple sensors.
  */
-
 public class Esp32 {
     private final String mac;
     private final Sensor[] sensors;
@@ -26,7 +25,6 @@ public class Esp32 {
      * @throws IllegalArgumentException if the sensors array is empty, the MAC address is
      *                                  incorrectly formatted, or two or more sensors have the same ID
      */
-
     public Esp32(String mac, Sensor[] sensors) {
         Sensor[] sensorsCopy = Objects.requireNonNull(sensors, "Sensors array cannot be null").clone();
         if (sensorsCopy.length == 0) throw new IllegalArgumentException("Sensors array cannot be empty");
@@ -57,7 +55,6 @@ public class Esp32 {
      *
      * @return a shallow copy of the sensors array
      */
-
     public Sensor[] getSensors() {
         return sensors.clone();
     }
@@ -67,7 +64,6 @@ public class Esp32 {
      *
      * @return the board's MAC address in uppercase
      */
-
     public String getMacAddress() {
         return mac;
     }
@@ -81,7 +77,6 @@ public class Esp32 {
      * @return an array containing the readings from all sensors, in sensor order
      * @throws IllegalStateException if any sensor fails while obtaining its reading
      */
-
     public Reading[] readAll() {
         Reading[] readings = new Reading[sensors.length];
         for (int i = 0; i < sensors.length; i++) {
