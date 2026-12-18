@@ -15,13 +15,15 @@ public class Esp32 {
 
     /**
      * Creates an ESP32 board with the specified MAC address and sensors.
-     * The MAC address must follow the format XX:XX:XX:XX:XX:XX using uppercase hexadecimal characters.
-     * A defensive copy of the sensors array is stored to prevent external modifications to the array.
+     * The MAC address must follow the format XX:XX:XX:XX:XX:XX and may contain
+     * uppercase or lowercase hexadecimal characters. It is stored in uppercase.
+     * A defensive copy of the sensors array is stored to prevent external
+     * modifications to the array.
      *
-     * @param mac the board's MAC address (case-insensitive) in hexadecimal format
+     * @param mac the board's MAC address in hexadecimal format (case-insensitive)
      * @param sensors the sensors connected to the board; their IDs must be unique
      * @throws NullPointerException if the MAC address, sensors array, or any sensor element is null
-     * @throws IllegalArgumentException if the sensors array is empty, the MAC address is blank or
+     * @throws IllegalArgumentException if the sensors array is empty, the MAC address is
      *                                  incorrectly formatted, or two or more sensors have the same ID
      */
 
@@ -60,13 +62,19 @@ public class Esp32 {
         return sensors.clone();
     }
 
+    /**
+     * Returns the board's MAC address in uppercase hexadecimal format.
+     *
+     * @return the board's MAC address in uppercase
+     */
+
     public String getMacAddress() {
         return mac;
     }
 
     /**
      * Reads data from all sensors connected to the board.
-     * The resulting readings follow the same order as the sensors in the internal array.
+     * The resulting readings follow the same order as the sensors provided to the constructor.
      * If a sensor fails and throws an IllegalStateException, the exception is propagated
      * and no partial results are returned.
      *
