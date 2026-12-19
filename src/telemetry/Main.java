@@ -9,6 +9,7 @@ public class Main {
         int ROUNDS = 5;
 
         Esp32 esp32 = new Esp32("AA:BB:CC:DD:EE:FF", new Sensor[]{temperatureSensor, humiditySensor, lightSensor});
+        Sensor[] sensors = esp32.getSensors();
 
         for (int i = 0; i < 6; i++) {
         for (int i = 0; i < ROUNDS; i++) {
