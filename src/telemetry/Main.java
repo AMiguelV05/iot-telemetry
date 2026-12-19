@@ -6,13 +6,13 @@ public class Main {
         Sensor temperatureSensor = new TemperatureSensor("tmp-01", "kitchen");
         Sensor humiditySensor = new HumiditySensor("hdt-01", "elevator");
         Sensor lightSensor = new LightSensor("lgt-01", "greenhouse");
-        int ROUNDS = 5;
+        int rounds = 5;
 
         Esp32 esp32 = new Esp32("AA:BB:CC:DD:EE:FF", new Sensor[]{temperatureSensor, humiditySensor, lightSensor});
         Sensor[] sensors = esp32.getSensors();
 
         System.out.println("Readings from board: " + esp32.getMacAddress());
-        for (int i = 0; i < ROUNDS; i++) {
+        for (int i = 0; i < rounds; i++) {
             Reading[] readings = esp32.readAll();
             System.out.printf("%nRun [%d]%n%n", i + 1);
             for (int j = 0; j < readings.length; j++) {
