@@ -8,6 +8,46 @@ grows version by version until it receives data from a real ESP32 in the cloud.
 
 `Sensor` defines the common reading workflow. Temperature and humidity sensors implement `Alertable`; the light sensor does not. An `Esp32` collects readings from its sensors in their configured order.
 
+## Architecture
+```mermaid
+classDiagram
+    Esp32 "1" o-- "1..*" Sensor
+    Sensor <|-- TemperatureSensor
+    Sensor <|-- HumiditySensor
+    Sensor <|-- LightSensor
+    Alertable <|.. TemperatureSensor
+    Alertable <|.. HumiditySensor
+    Alertable ..> Reading
+    Reading --> Unit
+    Sensor ..> Reading
+    Sensor --> Unit
+    class Sensor{
+        <<abstract>>
+        +read() Reading
+        #measure()* double
+    }
+    class Alertable{
+        <<interface>>
+        +isAlert(Reading reading) boolean
+    }
+    class Esp32{
+      +readAll() Reading[]
+    }
+    class Reading{
+        <<record>>
+        +String sensorId
+        +double value
+        +Unit unit
+        +long timestampMillis
+    }
+    class Unit{
+        <<enumeration>>
+        CELSIUS
+        PERCENT
+        LUX
+    }
+```
+
 ## Build and run
 
 ### Requirements
@@ -54,7 +94,7 @@ The constructor stores a shallow copy, and `getSensors()` returns another shallo
 
 ## Sample output
 
-Example from a real run with JDK 21 (simulated readings are random and will vary):
+Example from a real run with JDK 25 (simulated readings are random and will vary):
 
 ```text
 Readings from board: AA:BB:CC:DD:EE:FF
