@@ -6,9 +6,9 @@ grows version by version until it receives data from a real ESP32 in the cloud.
 
 **Current status:** v0.1 (completed), domain model with simulated sensors.
 
+## Architecture
 `Sensor` defines the common reading workflow. Temperature and humidity sensors implement `Alertable`; the light sensor does not. An `Esp32` collects readings from its sensors in their configured order.
 
-## Architecture
 ```mermaid
 classDiagram
     Esp32 "1" o-- "1..*" Sensor
